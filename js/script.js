@@ -135,8 +135,8 @@ async function startPage() {
             await Promise.all([
                 loadData('featured').then(setupFeaturedSlider),
                 loadData('home-ranking').then(songs => renderRanking(songs, true)),
-                Promise.all([loadData('songs'), settings]).then(([songs, config]) =>
-                    setupNewGallery(songs, config.galleryStart))
+                settings,
+                loadData('songs').then(setupNewEdition)
             ]);
             break;
         }
@@ -351,134 +351,42 @@ function setupFeaturedSlider(songs) {
 }
 
 
-function setupNewGallery(list, galleryStart) {
-    const section = document.querySelector('#new-songs');
-    const original = section.querySelector('.youtube-container');
-    const player = original.querySelector('iframe');
-    if (!list.length) {
-        original.hidden = true;
-        return;
-    }
-    const initial = list.find(song => song.videoId === galleryStart) || list[0];
-    if (list.length < 3) {
-        player.src = videoURL(initial);
-        return;
-    }
-    let songs = list.map(song => ({ ...song, id: song.videoId }));
-    const gallery = document.createElement('div');
-    gallery.className = 'new-gallery';
-    gallery.setAttribute('role', 'group');
-    gallery.setAttribute('aria-label', '新着曲ギャラリー');
-    gallery.innerHTML = `
-        <div class="new-stage">
-            <button type="button" class="new-arrow new-prev" aria-label="前の曲">←</button>
-            <button type="button" class="new-arrow new-next" aria-label="次の曲">→</button>
-        </div>
-        <div class="new-caption" aria-live="polite" aria-atomic="true">
-            <strong></strong><span></span>
-        </div>
-        <div class="new-dots"></div>`;
-    const stage = gallery.querySelector('.new-stage');
-    const dots = gallery.querySelector('.new-dots');
-    const start = Math.max(0, songs.findIndex(song => song.id === initial.videoId));
-    songs = songs.slice(start).concat(songs.slice(0, start));
-    let current = 0;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let timer;
+function setupNewEdition(songs) {
+    const edition = document.querySelector('#new-songs .new-edition');
+    if (!songs.length) return;
 
-    function scheduleNextSong() {
-        clearTimeout(timer);
-        if (document.hidden || reducedMotion.matches || gallery.contains(player)) return;
-        timer = setTimeout(() => select(current + 1), 6000);
+    const player = edition.querySelector('iframe');
+    const list = edition.querySelector('.edition-list');
+    let current = songs[0];
+
+    function show(song, play) {
+        current = song;
+        edition.querySelector('strong').textContent = song.title;
+        edition.querySelector('span').textContent = song.artist;
+        player.title = song.title + ' / ' + song.artist;
+        player.src = videoURL(song) + '?playsinline=1' + (play ? '&autoplay=1' : '');
     }
 
-    document.addEventListener('visibilitychange', scheduleNextSong);
-    reducedMotion.addEventListener('change', scheduleNextSong);
-
-    const cards = songs.map((song, i) => {
-        const card = document.createElement('div');
-        card.className = 'new-slide';
+    for (let song of songs.slice(1, 4)) {
         const button = document.createElement('button');
         button.type = 'button';
-        const image = new Image(320, 180);
-        image.alt = '';
-        image.referrerPolicy = 'no-referrer';
-        image.src = 'https://i.ytimg.com/vi/' + song.id + '/mqdefault.jpg';
-        image.onerror = () => { image.replaceWith(song.title); };
-        button.append(image);
-        card.append(button);
-        stage.append(card);
-
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.setAttribute('aria-label', song.title + 'を選択');
-        dot.addEventListener('click', () => select(i));
-        dots.append(dot);
-        button.addEventListener('click', () => {
-            if (current !== i) {
-                select(i);
-                return;
-            }
-            clearTimeout(timer);
-            player.title = song.title + ' / ' + song.artist;
-            player.src = 'https://www.youtube.com/embed/' + song.id + '?autoplay=1&playsinline=1';
-            button.hidden = true;
-            card.append(player);
-            player.focus();
-        });
-        return { card, button, dot };
-    });
-
-    function select(index) {
-        const total = songs.length;
-        const target = (index + total) % total;
-        if (target !== current) {
-            player.remove();
-            cards[current].button.hidden = false;
+        button.innerHTML = '<img alt="" loading="lazy"><span><strong></strong><span></span></span>';
+        function update() {
+            button.querySelector('img').src = 'https://i.ytimg.com/vi/' + song.videoId + '/mqdefault.jpg';
+            button.querySelector('strong').textContent = song.title;
+            button.querySelector('span span').textContent = song.artist;
+            button.setAttribute('aria-label', song.title + ' / ' + song.artist + 'を再生');
         }
-        current = target;
-        cards.forEach(({ card, button, dot }, i) => {
-            let offset = (i - current + total) % total;
-            if (offset > total / 2) offset -= total;
-            card.dataset.offset = String(offset);
-            card.inert = Math.abs(offset) > 1;
-            button.setAttribute('aria-label', songs[i].title + (offset ? 'を選択' : 'を再生'));
-            dot.setAttribute('aria-current', String(offset === 0));
+        update();
+        button.addEventListener('click', () => {
+            const selected = song;
+            song = current;
+            update();
+            show(selected, true);
+            player.scrollIntoView({ block: 'nearest' });
         });
-        gallery.querySelector('.new-caption strong').textContent = songs[current].title;
-        gallery.querySelector('.new-caption span').textContent = songs[current].artist;
-        scheduleNextSong();
+        list.append(button);
     }
-
-    gallery.querySelector('.new-prev').addEventListener('click', () => select(current - 1));
-    gallery.querySelector('.new-next').addEventListener('click', () => select(current + 1));
-    gallery.addEventListener('keydown', event => {
-        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-        event.preventDefault();
-        select(current + (event.key === 'ArrowRight' ? 1 : -1));
-        cards[current].dot.focus({ preventScroll: true });
-    });
-
-    let startX;
-    let swiped = false;
-    stage.addEventListener('pointerdown', event => {
-        if (!event.isPrimary) return;
-        startX = event.clientX;
-        swiped = false;
-    });
-    stage.addEventListener('pointercancel', () => { startX = undefined; });
-    stage.addEventListener('pointerup', event => {
-        if (!event.isPrimary || startX === undefined) return;
-        const distance = event.clientX - startX;
-        startX = undefined;
-        if (Math.abs(distance) < 36) return;
-        swiped = true;
-        select(current + (distance < 0 ? 1 : -1));
-    });
-    stage.addEventListener('click', event => {
-        if (swiped && event.detail) event.stopPropagation();
-    }, true);
-
-    select(0);
-    original.replaceWith(gallery);
+    show(current, false);
+    edition.hidden = false;
 }

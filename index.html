@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="css/01.common/com_main.css">
 
     <!-- トップページスタイル -->
-    <link rel="stylesheet" href="css/02.top/top_style.css?20260609">
+    <link rel="stylesheet" href="css/02.top/top_style.css?20261213">
 
     <!-- ランキング -->
     <link rel="stylesheet" href="css/02.top/top_ranking.css">
@@ -151,14 +151,18 @@
                     最新のおすすめ曲をチェックしましょう！
                 </p>
 
-                <div class="youtube-container">
-                    <iframe width="400" height="200"
-                        title="YouTube video player" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                    </iframe>
-
+                <div class="new-edition" hidden>
+                    <div class="edition-main">
+                        <iframe loading="lazy" title="新着曲"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <div class="edition-caption" aria-live="polite" aria-atomic="true">
+                            <strong></strong><span></span>
+                        </div>
+                    </div>
+                    <div class="edition-list"></div>
                 </div>
+                <a class="edition-more" href="new.html">新着曲をすべて見る <span aria-hidden="true">→</span></a>
 
             </div>
 
@@ -312,7 +316,7 @@
     </footer>
 
 
-    <script src="js/script.js" defer></script>
+    <script src="js/script.js?20261213" defer></script>
 
 
 
