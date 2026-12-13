@@ -1,0 +1,149 @@
+/* ★トップページ　リクエストセクションのスタイル★ */
+/* セクション全体のコンテナ */
+.request-section {
+  text-align: center; /* タイトル、説明文などを中央に寄せる */
+  padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+/* タイトル  */
+.title-link {
+  text-align: center;
+  font-size: 2.5em;
+  color: navy;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+/* 説明文 */
+.section-description, .section-description-sub {
+  text-align: center;
+  color: #1a237e; /* やや濃い青色 */
+  margin-top: 5px;
+  font-size: 1.0em;
+  font-weight: bold;
+}
+
+/* フォーム本体のコンテナ */
+.request-form {
+  max-width: 500px; /* フォームの最大幅を制限して中央に配置 */
+  margin: 40px auto 0;
+  padding: 30px;
+  background-color: rgba(255, 255, 255, 0.9); /* 白背景に少し透過性を加える */
+  border-radius: 15px; /* 角を丸くする */
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); /* 軽い影 */
+}
+
+/* 入力グループ（ラベルと入力欄） */
+.form-group {
+  text-align: left; /* ラベルなどを左寄せにする */
+  margin-bottom: 20px;
+}
+
+/* ラベルのスタイル */
+.form-group label {
+  display: block; /* ラベルを独立したブロックにする */
+  font-weight: bold;
+  color: #00d6ac; /* 明るい水色 */
+  margin-bottom: 5px;
+}
+
+/* 入力フィールド（input, textarea）のスタイル */
+.form-group input[type="text"],
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #00d6ac;
+  border-radius: 8px;
+  font-size: 1em;
+  box-sizing: border-box; /* paddingとborderを幅に含める */
+  transition: border-color 0.3s;
+}
+
+/* 入力フィールドにフォーカスが当たったとき */
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+  border-color: #00d6ac;
+  outline: none; /* デフォルトのアウトラインを消す */
+}
+
+/* 送信ボタンのスタイル */
+.submit-button {
+  background-color: #0d47a1; /* 濃い青色 */
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 30px; /* 楕円形に近い形にする */
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+/* 送信ボタンにマウスオーバーしたとき */
+.submit-button:hover {
+  background-color: #00d6ac; /* 少し明るい青色 */
+  transform: translateY(-2px); /* 少し浮き上がるエフェクト */
+}
+
+/* 送信ボタンをクリックしたとき */
+.submit-button:active {
+  transform: translateY(0); /* 元の位置に戻る */
+}
+
+#thanks-message {
+    margin-top: 20px;
+    color: navy;
+    font-weight: bold;
+    font-size: 1.1em;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+#thanks-message.show {
+    opacity: 1;
+}
+
+/* --- ここからスマホ用の調整 --- */
+@media screen and (max-width: 768px) {
+
+  /* フォーム全体のコンテナ */
+  .request-form {
+    padding: 20px;
+    /* フォーム周りの余白を小さく */
+  }
+
+  /* ラベル（曲名・アーティスト名など）のサイズ */
+  .request-form label,
+  .request-form h4 {
+    font-size: 10px;
+    margin-bottom: 5px;
+  }
+
+  /* 入力欄（input）とテキストエリア（textarea）を小さく */
+  .request-form input,
+  .request-form textarea {
+    padding: 8px 10px;
+    /* 内部の余白を詰める */
+    font-size: 14px;
+    /* 文字サイズを少し小さく */
+    margin-bottom: 10px;
+    /* 各項目の間の余白を調整 */
+  }
+
+  /* テキストエリア（おすすめ理由）の高さを調整 */
+  .request-form textarea {
+    height: 80px;
+    /* 高さを固定して小さく */
+  }
+
+  /* ボタンのサイズも少し小さく */
+  .request-form button {
+    padding: 10px 20px;
+    font-size: 15px;
+    width: auto;
+    /* 幅をコンテンツに合わせる */
+    margin: 5px auto;
+    /* 中央寄せ */
+  }
+}

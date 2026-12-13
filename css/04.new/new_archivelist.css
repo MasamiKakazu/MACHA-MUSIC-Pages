@@ -1,0 +1,164 @@
+/* ★新着曲アーカイブセクションの設定 */
+.archive-btn, .submit-button {
+    background-color: navy;
+    color: white;
+    padding: 15px;
+    width:fit-content;
+
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 40px;
+
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.archive-btn:hover, .submit-button:hover {
+    background-color: #00d6ac;
+    transform: translateY(-2px);
+}
+
+/* 最初は非表示にするクラス */
+.hidden {
+    display: none;
+}
+
+/* 表示された時のセクションの見た目（お好みで） */
+.archive-section {
+    margin-top: 50px;
+    padding: 40px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    animation: fadeIn 0.5s ease; /* ふわっと出すアニメーション */
+}
+
+/* レスポンシブ対応（スマホで文字を少し小さく） */
+@media (max-width: 600px) {
+    .song-link { font-size: 1.1rem; }
+    .artist-name { font-size: 0.85rem; }
+    .ranking-main-title { font-size: 2rem; }
+}
+/* モーダル背景（画面全体を覆う） */
+.modal {
+    display: none; /* 初期は非表示 */
+    position: fixed;
+    z-index: 2000; /* ヘッダーより上に表示 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.398); /* 背景を暗くする */
+    backdrop-filter: blur(5px);
+
+    justify-content: center; /* 左右の真ん中 */
+    align-items: center;     /* 上下の真ん中 */
+}
+
+/* 1. 白い外枠（コンテンツ全体）を大きくする */
+.modal-content {
+    background-color: white;
+    margin: 2% auto;        /* 上下の隙間を減らして高さを確保 */
+    padding: 40px;          /* 余白を広げてゆったりさせる */
+    width: 95%;             /* 画面横幅いっぱいに近く */
+    max-width: 1200px;      /* 最大幅を 900px から 1200px にアップ */
+    border-radius: 30px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: left !important;
+}
+
+/* 2. 動画とテキストの比率を調整（左側を大きく） */
+.modal-body {
+    display: flex;
+    gap: 40px;              /* 動画とテキストの間隔を広げる */
+    align-items: flex-start;
+}
+
+/* 動画側のエリアを65%に広げる */
+.modal-video-side {
+    flex: 0 0 65%;          /* 全体の65%を動画エリアにする */
+    width: 65%;
+}
+
+/* テキスト側のエリア */
+.modal-info-side {
+    flex: 1;                /* 残りのスペースをコメントに使う */
+}
+
+/* 動画を入れる黒い枠のコンテナ */
+.youtube-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9の比率を維持 */
+    height: 0;
+    width: 100%;            /* 横幅を親要素（65%側）に合わせる */
+    background: #000;       /* 動画読み込み前の黒背景 */
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.youtube-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;  /* 枠の横幅いっぱいに強制 */
+    height: 100% !important; /* 枠の縦幅いっぱいに強制 */
+    border: none;
+}
+
+.modal-video-side {
+    flex: 0 0 65%;
+    width: 65%;
+    display: flex;
+    flex-direction: column; /* タイトルを動画の下に配置 */
+}
+
+#modal-title {
+    font-size: 1.8rem;      /* タイトルを強調 */
+    margin-top: 20px;
+    color: #333;
+    font-weight: 700;
+}
+
+#modal-description {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    color: navy;
+    line-height: 1.6;
+    font-weight: normal;
+    display: block;
+}
+
+/* 4. 閉じるボタンの位置調整 */
+.close-button {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 35px;
+    cursor: pointer;
+    color: navy;
+}
+
+/* --- スマホ表示時の対応（画面が狭い場合） --- */
+@media (max-width: 850px) {
+    .modal-body {
+        flex-direction: column; /* 縦並びにする */
+    }
+    .modal-content {
+        width: 90%;
+        margin: 10% auto;
+        padding: 20px;
+    }
+    .modal-video-side, .modal-info-side {
+        width: 100%;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

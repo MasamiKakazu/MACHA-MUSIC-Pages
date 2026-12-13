@@ -1,0 +1,343 @@
+/*★トップページ　ランキングセクションの設定  */
+.youtube-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ベースのリセット */
+.ranking-section {
+    position: relative;
+    padding: 20px 0;
+    /* 2枚目のようなアクアブルーの背景色 */
+    background-color: #76d7c4;
+    /* 方眼グリッドの作成 */
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+    background-size: 30px 30px;
+    overflow: hidden;
+}
+
+.ranking-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* タイトル  */
+.title-link {
+    text-align: center;
+    font-size: 2.5em;
+    color: navy;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* ランキングリスト */
+.ranking-list {
+    list-style: none;
+    padding: 0;
+    counter-reset: rank-item;
+    /*    font-size: 40px; /* カウンター初期化 */
+}
+
+.ranking-list li {
+    display: flex;
+    align-items: center;
+    padding: 18px 10px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+    /* 4位以下の白い線 */
+    position: relative;
+    counter-increment: rank-item;
+    /* 自動カウントアップ */
+}
+
+/* 上位3位までの太い紺色線 */
+.ranking-list li:nth-child(-n+3) {
+    border-bottom: 3.5px solid navy;
+}
+
+/* 順位の丸数字 */
+.ranking-list li::before {
+    content: counter(rank-item);
+    width: 32px;
+    height: 32px;
+    background-color: #fff;
+    border: 2px solid navy;
+    /* 4位以下の紺色枠 */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: navy;
+    margin-right: 25px;
+    flex-shrink: 0;
+}
+
+/* 1位〜3位の丸数字を赤枠に */
+.ranking-list li:nth-child(-n+3)::before {
+    border-color: #e63946;
+    color: #e63946;
+}
+
+/* 曲名リンク */
+.song-link {
+    text-decoration: none;
+    color: navy;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+.ranking-list .song-link:hover {
+
+    color: white;
+
+    text-shadow:
+        -1px -1px 0 navy,
+        1px -1px 0 navy,
+        -1px 1px 0 navy,
+        1px 1px 0 navy,
+        0px 0px 10px rgba(255, 255, 255, 0.6);
+}
+
+/* アーティスト名 */
+.artist-name {
+    color: navy;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+/* レスポンシブ対応（スマホで文字を少し小さく） */
+@media (max-width: 600px) {
+    .song-link {
+        font-size: 1.1rem;
+    }
+
+    .artist-name {
+        font-size: 1rem;
+    }
+
+    .title-link {
+        font-size: 2rem;
+    }
+}
+
+/* トップページの楽曲ランキング */
+.ranking .chart-intro {
+    margin: 10px 0 24px;
+    font-weight: 500;
+    font-size: inherit;
+    line-height: 1.8;
+    color: navy;
+    text-wrap: balance;
+}
+.chart-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: white;
+}
+.chart-list li + li { border-top: 1px solid #dcece9; }
+.chart-list .song-link {
+    display: grid;
+    grid-template-columns: 2.2em 20% minmax(0, 1fr) 2.4em;
+    align-items: center;
+    gap: clamp(12px, 2vw, 24px);
+    padding: 16px;
+    border-radius: 14px;
+    margin: 0;
+    text-shadow: none;
+    text-align: left;
+    color: #0a1550;
+    font-size: clamp(17px, 2.2vw, 20px);
+    line-height: 1.45;
+    letter-spacing: normal;
+}
+.chart-list .song-link:focus-visible { outline: 3px solid #00836d; }
+.chart-rank {
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #63718c;
+}
+.chart-list li:nth-child(-n+3) .chart-rank {
+    color: #00806b;
+    background: linear-gradient(transparent 70%, #b3f7e6 70% 91%, transparent 91%);
+}
+.chart-art {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #dcf8f0;
+}
+.chart-art::before {
+    content: "♫";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #00806b;
+}
+.chart-list .chart-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover;
+}
+.chart-track { overflow-wrap: anywhere; }
+.chart-track strong { display: block; font-weight: 700; }
+.chart-track span {
+    display: block;
+    margin-top: 4px;
+    color: #52627c;
+    font-size: .78em;
+    font-weight: 500;
+}
+.chart-play {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #d9f9f1;
+}
+
+@media (max-width: 600px) {
+    .chart-list .song-link {
+        grid-template-columns: 26px 24% minmax(0, 1fr) 32px;
+        padding: 14px 4px;
+        gap: 2vw;
+        font-size: 16px;
+    }
+    .chart-art { border-radius: 6px; }
+    .chart-rank { font-size: 18px; }
+    .chart-play svg { width: 17px; }
+    .chart-track span { font-size: 13px; }
+}
+
+/* モーダル背景（画面全体を覆う） */
+.modal {
+    display: none;
+    /* 初期は非表示 */
+    position: fixed;
+    z-index: 2000;
+    /* ヘッダーより上に表示 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.398);
+    /* 背景を暗くする */
+    backdrop-filter: blur(5px);
+
+    justify-content: center;
+    /* 左右の真ん中 */
+    align-items: center;
+    /* 上下の真ん中 */
+}
+
+/* 1. 白い外枠（コンテンツ全体）を大きくする */
+.modal-content {
+    background-color: white;
+    margin: 2% auto;
+    /* 上下の隙間を減らして高さを確保 */
+    padding: 40px;
+    /* 余白を広げてゆったりさせる */
+    width: 95%;
+    /* 画面横幅いっぱいに近く */
+    max-width: 1200px;
+    /* 最大幅を 900px から 1200px にアップ */
+    border-radius: 30px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: left !important;
+}
+
+/* 2. 動画とテキストの比率を調整（左側を大きく） */
+.modal-body {
+    display: flex;
+    gap: 40px;
+    /* 動画とテキストの間隔を広げる */
+    align-items: flex-start;
+}
+
+/* 動画側のエリアを65%に広げる */
+.modal-video-side {
+    flex: 0 0 65%;
+    /* 全体の65%を動画エリアにする */
+    width: 65%;
+}
+
+/* テキスト側のエリア */
+.modal-info-side {
+    flex: 1;
+    /* 残りのスペースをコメントに使う */
+}
+
+/* 動画を入れる黒い枠のコンテナ */
+.youtube-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    /* 16:9の比率を維持 */
+    height: 0;
+    width: 100%;
+    /* 横幅を親要素（65%側）に合わせる */
+    background: #000;
+    /* 動画読み込み前の黒背景 */
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.youtube-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    /* 枠の横幅いっぱいに強制 */
+    height: 100% !important;
+    /* 枠の縦幅いっぱいに強制 */
+    border: none;
+}
+
+.modal-video-side {
+    flex: 0 0 65%;
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+    /* タイトルを動画の下に配置 */
+}
+
+#modal-title {
+    font-size: 1.8rem;
+    /* タイトルを強調 */
+    margin-top: 20px;
+    color: #333;
+    font-weight: 700;
+}
+
+#modal-description {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    color: navy;
+    line-height: 1.6;
+    font-weight: normal;
+    display: block;
+}
+
+/* 4. 閉じるボタンの位置調整 */
+.close-button {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 35px;
+    cursor: pointer;
+    color: navy;
+}

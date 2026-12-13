@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <!-- ファビコン -->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <title>NEW | MACHA-MUSIC</title>
+
+    <!-- 共通設定 -->
+    <link rel="stylesheet" href="css/01.common/com_main.css">
+
+    <link rel="stylesheet" href="css/02.top/top_hero.css">
+
+    <!-- 新曲ページ-->
+    <link rel="stylesheet" href="css/04.new/new_songlist.css?v=20261213">
+    <!-- 新着曲アーカイブ -->
+    <link rel="stylesheet" href="css/04.new/new_archivelist.css">
+
+    <!-- フッター -->
+    <link rel="stylesheet" href="css/01.common/com_footer.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body data-page="new">
+
+    <header class="mast">
+        <a href="index.html" class="logo">
+            <img src="images/13416979-b98f-4402-9ce3-9e0a2ab0398f.png" alt="MACHA-MUSIC">
+        </a>
+
+        <button id="menu-btn" aria-label="メニュー" aria-controls="nav-menu" aria-expanded="false" class="menu-btn" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="nav-menu" class="nav-menu">
+            <ul>
+                <li>
+                    <a href="index.html">
+                        HOME<br>
+                        <span class="Japanese-text">ホーム</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="about.html">
+                        ABOUT<br>
+                        <span class="Japanese-text">概要</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="new.html" aria-current="page">
+                        NEW ADDITION<br>
+                        <span class="Japanese-text">新着曲</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="ranking.html">
+                        RANKING<br>
+                        <span class="Japanese-text">ランキング</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="request.html">
+                        REQUEST<br>
+                        <span class="Japanese-text">リクエスト</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <noscript>楽曲の表示にはJavaScriptを有効にしてください。</noscript>
+
+    <main class="container">
+
+        <template id="new-card">
+<section class="music-card">
+            <div class="video-container">
+                <iframe title="楽曲動画" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="card-content">
+                <span class="badge">
+                    Recommend
+                </span>
+
+                <h2 class="song-title">
+                    曲名
+                </h2>
+
+                <p class="artist-name">
+                    アーティスト名
+                </p>
+
+                <p class="description">
+                    紹介文
+                </p>
+            </div>
+        </section>
+        </template>
+
+    </main>
+
+    <div id="video-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+
+            <div class="modal-body">
+                <div class="modal-video-side">
+                    <div class="youtube-container">
+                        <iframe id="modal-iframe" src="" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h3 id="modal-title"></h3>
+                </div>
+
+                <div class="modal-info-side">
+                    <h4>おすすめポイント</h4>
+                    <div id="modal-description" class="description-text">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 MACHA-MUSIC All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/script.js" defer></script>
+
+
+
+</body>
+
+</html>

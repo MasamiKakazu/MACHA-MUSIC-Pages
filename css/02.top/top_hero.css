@@ -1,0 +1,310 @@
+button, input, textarea, select { font-family: inherit; }
+
+body {
+    margin: 0;
+    background: #f0fdf8;
+}
+
+.mast, .discovery {
+    box-sizing: border-box;
+    width: min(92%, 1240px);
+    margin-inline: auto;
+    font-weight: 500;
+}
+
+.mast {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-block: 18px;
+    padding-inline: max(4%, (100% - 1240px) / 2);
+    background: white;
+    z-index: 100;
+}
+
+.mast img {
+    display: block;
+    width: clamp(165px, 19vw, 255px);
+}
+
+.mast ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.6vw, 44px);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mast nav a {
+    display: block;
+    text-decoration: none;
+    color: navy;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: .04em;
+}
+
+.mast nav span { font-size: 12px; font-weight: 500; }
+.mast nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mast button { display: none; }
+.mast li:last-child a {
+    background: #00d6ac;
+    border-radius: 40px;
+    padding: 9px 26px;
+}
+
+.mast li:last-child a:hover { background: #69efd2; }
+
+.discovery {
+    position: relative;
+    padding: clamp(32px, 4vw, 56px) clamp(62px, 6vw, 84px) 18px;
+    color: white;
+    border-radius: 32px;
+    touch-action: pan-y pinch-zoom;
+}
+.pick-window { overflow: hidden; }
+.pick-track { display: flex; }
+.pick-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 3.5vw, 52px);
+}
+.pick-video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #071033 center / cover no-repeat;
+}
+.pick-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100% !important;
+    border: none;
+}
+.pick-info { overflow-wrap: anywhere; text-align: left; }
+.pick-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #69efd2;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .1em;
+}
+.pick-label::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: currentColor;
+}
+.pick-info h1 {
+    margin: 14px 0 6px;
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+}
+.pick-artist { font-size: clamp(16px, 1.45vw, 20px); font-weight: 500; }
+.discovery .pick-comment {
+    margin: 20px 0 0;
+    border-top: 1px solid #ffffff38;
+    padding: 16px 0 0 !important;
+    color: #e0f2f1;
+    font-size: clamp(15px, 1.2vw, 17px);
+    line-height: 1.85;
+    text-align: left;
+}
+.pick-controls:not([hidden]), .pick-pages {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.pick-controls { gap: 12px; margin-top: 16px; user-select: none; }
+.pick-controls > button {
+    position: absolute;
+    top: calc(50% - 38px);
+}
+.pick-prev { left: clamp(8px, 1.2vw, 20px); }
+.pick-next { right: clamp(8px, 1.2vw, 20px); }
+@media (max-width: 800px) {
+    .discovery { padding: 16px 16px 12px; border-radius: 22px; }
+    .pick-slide { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .pick-info { padding-inline: 4px; }
+    .pick-info h1 { margin-top: 8px; }
+    .discovery .pick-comment { margin-top: 14px; padding-top: 12px !important; }
+    .pick-controls > button { position: static; }
+    .pick-controls { gap: 6px; }
+}
+
+@media (max-width: 900px) {
+    .mast button {
+        display: block;
+        width: 46px;
+        height: 46px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+    }
+    .mast button span {
+        display: block;
+        margin: 5px auto;
+        width: 25px;
+        height: 3px;
+        background: navy;
+    }
+    .mast .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        width: 100%;
+        background: white;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 14px 24px #0a155022;
+    }
+    .mast .nav-menu.is-open { display: block; padding: 0 0 20px; }
+    .mast ul { flex-direction: column; gap: 0; }
+    .mast nav a { padding: 10px 26px; }
+    .mast br { display: none; }
+    .mast nav span { margin-left: 12px; }
+}
+@media (max-width: 700px) {
+    .mast { padding-block: 10px; }
+}
+
+/* トップページのすりガラス仕上げ */
+:root {
+    --glass-surface: linear-gradient(125deg, #ffffffed, #ffffff75 55%, #f5fffdad);
+    --glass-shadow: inset 0 1px 1px white, inset 0 -1px 1px #258e8326,
+                    0 8px 24px #144e6810;
+}
+
+.mast, .discovery, .chart-list .song-link, .request-form {
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    backdrop-filter: blur(16px) saturate(135%);
+}
+
+.mast {
+    background: linear-gradient(110deg, #ffffffed, #c8f7ed80 52%, #ffffffdc);
+    box-shadow: inset 0 -1px white, 0 4px 18px #0a44560d;
+}
+
+.mast li:last-child a, .chart-play {
+    background: linear-gradient(150deg, #cbfff4, #58e7c9);
+    box-shadow: inset 0 1px 2px white, inset 0 -1px 2px #00846d45, 0 3px 9px #00846d21;
+}
+
+.discovery {
+    margin-top: clamp(14px, 2vw, 28px);
+    background: linear-gradient(135deg, #ffffff18, transparent 35%),
+                radial-gradient(ellipse at right top, #126b8bba, transparent 72%),
+                #09164ff5;
+    box-shadow: inset 0 0 0 1px #ffffff70, inset 0 2px 4px #dcffff55,
+                0 12px 32px #0a31521c;
+}
+
+
+
+/* 下部の光を一枚の背景にまとめ、セクションの端で切らない */
+main {
+    background-image:
+        radial-gradient(ellipse min(52vw, 520px) 460px at 32% calc(100% - 940px), #68ebc738, transparent),
+        radial-gradient(ellipse min(56vw, 560px) 540px at 68% calc(100% - 460px), #84d6f234, transparent);
+}
+.chart-list, .request-section { background: transparent; }
+.chart-list li + li {
+    border: 0;
+    margin-top: 10px;
+}
+.request-form {
+    background: var(--glass-surface);
+    border: 1px solid #ffffffdf;
+    box-shadow: var(--glass-shadow);
+}
+.chart-list .song-link {
+    cursor: pointer;
+    background: rgb(255 255 255 / 48%);
+    box-shadow: 0 2px 6px rgb(14 69 80 / 5%);
+}
+.chart-list .song-link:is(:hover, :focus-visible) {
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 5px 12px rgb(12 68 80 / 9%), 0 14px 32px rgb(12 68 80 / 15%);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .chart-list .song-link { transition: box-shadow .22s ease; }
+}
+
+.request-section .request-form {
+    box-sizing: border-box;
+    width: min(92%, 560px);
+    max-width: none;
+    border-radius: 24px;
+}
+.request-form .form-group label {
+    color: navy;
+}
+.request-form .form-group :is(input[type="text"], textarea) {
+    color: #0a1550;
+    background: #ffffffaf;
+    border: 1px solid #6caea5;
+    box-shadow: inset 0 2px 5px #124f5a0e, 0 1px 0 white;
+}
+.request-form .form-group :is(input[type="text"], textarea):focus {
+    outline: 2px solid #007c69;
+    outline-offset: 2px;
+}
+.request-form .submit-button {
+    background: navy;
+    color: white;
+    box-shadow: 0 5px 12px rgb(0 0 128 / 14%);
+}
+.request-form .submit-button:hover {
+    background: #00d6ac;
+    color: navy;
+}
+
+@media (max-width: 900px) {
+    .mast .nav-menu {
+        left: 0;
+        background: #f6fffcf5;
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+    }
+}
+
+.pick-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #ffffff66;
+    background: #ffffff14;
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+}
+.pick-controls > button:hover { background: #69efd2; color: #0a1550; }
+.pick-controls button:focus-visible { outline: 2px solid white; }
+.pick-pages button { width: 28px; border: 0; background: transparent; }
+.pick-pages button::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 8px;
+    background: #ffffff80;
+}
+.pick-pages button[aria-current="true"]::before { width: 22px; background: #69efd2; }
+.pick-controls output { color: white; font-size: 14px; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) {
+    .pick-track { transition: transform 1s ease-in-out; }
+}

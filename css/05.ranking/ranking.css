@@ -1,0 +1,159 @@
+/* RANKING */
+body {
+    font-family: "M PLUS 2", sans-serif;
+    background: radial-gradient(ellipse 42% 420px at 15% 320px, #68ebc75c, transparent),
+                radial-gradient(ellipse 36% 360px at 88% 180px, #84d6f244, transparent),
+                radial-gradient(ellipse 48% 580px at 88% 43%, #84d6f234, transparent),
+                radial-gradient(ellipse 60% 650px at 32% 80%, #68ebc737, transparent),
+                #f0fdf8;
+}
+
+.ranking-section {
+    width: min(92%, 960px);
+    margin: clamp(28px, 4vw, 56px) auto 72px;
+    text-align: center;
+    color: navy;
+}
+.section-title {
+    margin: 0 0 14px;
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.3;
+}
+.ranking-section .section-description {
+    margin: 0;
+    font-size: clamp(16px, 1.5vw, 18px);
+    line-height: 1.85;
+    text-wrap: balance;
+}
+.ranking-container {
+    max-width: 736px;
+    margin: clamp(24px, 3vw, 40px) auto 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+.ranking-item, .modal-content {
+    background: var(--glass-surface, #ffffffad);
+    border: 1px solid #ffffffdf;
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow, 0 8px 24px #144e6810);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    backdrop-filter: blur(16px) saturate(135%);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .ranking-item { transition: box-shadow .22s ease; }
+}
+.ranking-item:is(:hover, :focus-within) {
+    box-shadow: 0 5px 12px #0c445017, 0 14px 32px #0c445026;
+}
+.song-link {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 20px);
+    padding: clamp(16px, 2vw, 24px);
+    color: inherit;
+    text-decoration: none;
+    border-radius: inherit;
+}
+.rank-circle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: clamp(42px, 6vw, 60px);
+    aspect-ratio: 1;
+    background: navy;
+    color: white;
+    border-radius: 50%;
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 700;
+}
+.ranking-item:nth-child(-n+3) .rank-circle { color: #0a1550; }
+.ranking-item:first-child .rank-circle { background: #ffb74d; }
+.ranking-item:nth-child(2) .rank-circle { background: silver; }
+.ranking-item:nth-child(3) .rank-circle { background: #cd7f32; }
+.song-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.song-name {
+    font-size: clamp(18px, 2.4vw, 28px);
+    line-height: 1.45;
+    margin: 0;
+}
+.artist-name {
+    margin: 5px 0 0;
+    font-size: clamp(15px, 1.6vw, 19px);
+    font-weight: 500;
+}
+
+.ranking-thumbnail {
+    display: block;
+    flex: none;
+    width: 22%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #dcf8f0;
+}
+@media (max-width: 600px) {
+    .song-link { gap: 2.5vw; padding: 14px 10px; }
+    .rank-circle { width: 34px; font-size: 16px; }
+    .ranking-thumbnail { width: 25%; border-radius: 7px; }
+    .song-name { font-size: 16px; }
+    .artist-name { font-size: 14px; }
+}
+
+/* 楽曲の動画とおすすめポイント */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    background: rgb(6 18 57 / 52%);
+    backdrop-filter: blur(5px);
+}
+.modal-content {
+    position: relative;
+    box-sizing: border-box;
+    width: min(92%, 1120px);
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow: auto;
+    padding: 48px clamp(16px, 3vw, 40px) 24px;
+    background-color: #f0fdf8e6;
+    overflow-wrap: anywhere;
+}
+.modal-body {
+    display: grid;
+    grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+    gap: clamp(16px, 3vw, 40px);
+}
+.youtube-container {
+    aspect-ratio: 16 / 9;
+    background: #09164f;
+    border-radius: 14px;
+    overflow: hidden;
+}
+.youtube-container iframe { display: block; width: 100%; height: 100%; border: 0; }
+#modal-title { font-size: 20px; margin: 14px 0 0; }
+.modal-info-side h4 { margin: 0 0 10px; font-size: 18px; }
+.description-text { font-size: 16px; line-height: 1.85; }
+.close-button {
+    position: absolute;
+    top: 2px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    font-size: 30px;
+    border: none;
+    background: transparent;
+    color: navy;
+    cursor: pointer;
+}
+@media (max-width: 850px) {
+    .modal-body { grid-template-columns: minmax(0, 1fr); }
+}

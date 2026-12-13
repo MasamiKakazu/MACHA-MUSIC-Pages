@@ -1,0 +1,82 @@
+/* ABOUT専用。ヘッダーとガラスの共通色はトップページと共有 */
+body {
+    background: radial-gradient(ellipse 42% 420px at 15% 320px, #68ebc75c, transparent),
+                radial-gradient(ellipse 36% 360px at 88% 180px, #84d6f244, transparent),
+                radial-gradient(ellipse 48% 580px at 88% 43%, #84d6f234, transparent),
+                radial-gradient(ellipse 60% 650px at 32% 80%, #68ebc737, transparent),
+                #f0fdf8;
+    font-family: "M PLUS 2", sans-serif;
+}
+.about-main {
+    width: min(92%, 1160px);
+    margin: clamp(22px, 4vw, 56px) auto 72px;
+    background: none;
+    font-size: clamp(16px, 1.35vw, 18px);
+    line-height: 1.95;
+    letter-spacing: .025em;
+    overflow-wrap: anywhere;
+}
+.page-content, .timeline-content {
+    background: var(--glass-surface, #ffffffad);
+    box-shadow: var(--glass-shadow, 0 8px 24px #144e6810);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    backdrop-filter: blur(16px) saturate(135%);
+    border: 1px solid #ffffffdf;
+    border-radius: 24px;
+}
+.page-content {
+    box-sizing: border-box;
+    max-width: 960px;
+    margin-inline: auto;
+    padding: clamp(22px, 4vw, 52px) clamp(20px, 6vw, 76px);
+    background: rgb(255 255 255 / 48%);
+    box-shadow: 0 8px 24px #144e6810;
+}
+.about-cover {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #00806b36;
+    padding-bottom: clamp(18px, 2vw, 26px);
+    margin-bottom: clamp(18px, 2vw, 26px);
+}
+.about-cover h1, .history-title {
+    margin: 0;
+    font-size: clamp(32px, 4.5vw, 50px);
+    line-height: 1.2;
+    letter-spacing: .025em;
+}
+.about-cover span, .history-title span {
+    display: block;
+    margin-top: 8px;
+    font-size: clamp(14px, 1.5vw, 18px);
+    letter-spacing: .03em;
+    line-height: 1.6;
+}
+.about-cover svg {
+    width: min(32%, 174px);
+    height: clamp(52px, 9vw, 98px);
+    fill: #00ad90;
+}
+.about-cover svg g[stroke] { stroke: #00ad90; }
+.about-cover svg g[fill="white"] { fill: #000080; }
+.about-copy p { margin: 0 0 1.15em; text-wrap: pretty; }
+.about-copy p:last-child {
+    margin: 0;
+    padding-top: 18px;
+    border-top: 1px solid #00806b36;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    font-size: 14px;
+    font-weight: 600;
+}
+@media (max-width: 480px) {
+    .about-main { font-size: 16px; line-height: 1.85; }
+    .about-cover svg { width: 23%; }
+    .about-copy p:last-child { flex-direction: column; }
+}
+@media (max-width: 360px) {
+    .about-cover svg { display: none; }
+}

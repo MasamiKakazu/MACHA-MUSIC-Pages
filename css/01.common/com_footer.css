@@ -1,0 +1,38 @@
+/* ★フッターのスタイル★*/
+footer {
+    background-color: white;
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    color: navy;
+    text-align: center;
+    padding: 20px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+footer a {
+    color: white;
+    text-decoration: none;
+}
+footer a:hover {
+    text-decoration: underline;
+}
+footer .footer-links {
+    margin-top: 10px;
+}
+footer .footer-links a {
+    margin: 0 10px;
+}
+/* フッターの著作権表示 */
+footer .copyright {
+    font-size: 12px;
+    margin-top: 10px;
+}
+/* フッターのリンク集 */
+footer .footer-links {
+    margin-top: 10px;
+}

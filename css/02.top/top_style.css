@@ -1,0 +1,544 @@
+/* ★トップページのスタイル★ */
+ a {
+     text-decoration: none;
+     color: navy;
+ }
+
+ .fv_wrapper h1,
+ .fv_wrapper h2,
+ .fv_wrapper p {
+     display: block !important;
+     /* 強制的に縦並びにする */
+     width: 100%;
+     /* ブロック要素の幅を100%にする */
+     margin: 10px auto;
+     /* 上下に余白を入れ、中央寄せにする */
+ }
+
+ main.wrapper {
+     padding-top: 60px;
+ }
+
+ /* タイトル  */
+ .about,
+ .new_addition,
+ .ranking,
+ .request {
+     text-align: center;
+     max-width: 800px;
+     margin: 30px auto 2rem auto;
+     font-weight: bold;
+ }
+
+ .title-link:hover {
+     text-shadow:
+         -1px -1px 0 navy,
+         1px -1px 0 navy,
+         -1px 1px 0 navy,
+         1px 1px 0 navy,
+         0px 0px 10px rgba(255, 255, 255, 0.6);
+
+     color: white;
+ }
+
+ .fv_wrapper {
+     position: relative;
+     width: 100%;
+     height: 80vh;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: center;
+     text-align: center;
+     overflow: hidden;
+     padding-top: 0;
+     margin-top: 0;
+ }
+
+ .background-video-container {
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     overflow: hidden;
+     z-index: 1;
+ }
+
+ #hero-video-player {
+     width: 100vw;
+     height: 56.25vw;
+     min-height: 100%;
+     min-width: 100%;
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     transform: translate(-50%, -50%);
+     object-fit: cover;
+ }
+
+ /* メインビジュアルのテキスト */
+ .fv-text {
+     position: relative;
+     /* 背景動画より手前に来るように */
+     z-index: 10;
+     color: white;
+     /* テキスト色を白にして動画背景でも見やすく */
+     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+     /* 影をつけて文字を見やすく */
+     background-color: rgba(0, 0, 0, 0.4);
+     /* テキスト背景に薄い黒のオーバーレイ */
+     padding: 30px 40px;
+     border-radius: 15px;
+     backdrop-filter: blur(5px);
+     /* 背景を少しぼかす */
+ }
+
+ .fv-text h1 {
+     font-size: 4em;
+     /* タイトルを大きく */
+     margin-bottom: 10px;
+ }
+
+ .fv-text h2 {
+     font-size: 50px;
+     margin-bottom: 20px;
+ }
+
+ .fv-text p {
+     font-size: 1.2em;
+     margin-bottom: 30px;
+ }
+
+ .title {
+     text-align: center;
+     margin-bottom: 5rem;
+ }
+
+ /* 動画を入れる黒い枠のコンテナ */
+ .youtube-container {
+     position: relative;
+     padding-bottom: 56.25%;
+     /* 16:9の比率を維持 */
+     height: 0;
+     width: 100%;
+     /* 横幅を親要素（65%側）に合わせる */
+     background: #000;
+     /* 動画読み込み前の黒背景 */
+     border-radius: 15px;
+     overflow: hidden;
+ }
+
+ .youtube-container iframe {
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 100% !important;
+     /* 枠の横幅いっぱいに強制 */
+     height: 100% !important;
+     /* 枠の縦幅いっぱいに強制 */
+     border: none;
+ }
+
+ /* 動的プレイヤーのタイトルスタイル */
+ #now-playing-title {
+     font-size: 1.2em;
+     padding: 10px;
+     background: rgba(255, 255, 255, 0.5);
+     display: inline-block;
+     border-radius: 10px;
+ }
+
+ /* --- ここからスマホ用の調整 --- */
+ @media screen and (max-width: 768px) {
+
+     /* 1. ハンバーガーメニューのベーススタイル（重複を統合） */
+     .nav-menu {
+         display: none;
+         position: absolute;
+         top: 100%;
+         left: 0 !important;
+         width: 100% !important;
+         background: rgba(255, 255, 255, 0.9);
+         backdrop-filter: blur(5px);
+         border-radius: 0 0 20px 20px;
+         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+         z-index: 100;
+         box-sizing: border-box !important;
+         overflow-x: hidden;
+     }
+
+     .nav-menu.is-open {
+         display: flex;
+         flex-direction: column;
+         padding: 20px;
+     }
+
+     .menu-btn {
+         background: none;
+         border: none;
+         cursor: pointer;
+         display: block;
+         /* スマホで見えるように */
+     }
+
+     .menu-btn span {
+         display: block;
+         width: 25px;
+         height: 3px;
+         background: navy;
+         margin: 5px 0;
+         border-radius: 2px;
+     }
+
+     /* ヘッダー全体をメインコンテンツより常に上に置く */
+     header {
+         position: relative;
+         z-index: 9999;
+     }
+
+     /* メインコンテンツ（動画含む）の重なり順を下げる */
+     main {
+         position: relative;
+         z-index: 1;
+     }
+
+     /* ハンバーガーメニューがクリックされた時の表示調整 */
+     .nav-menu {
+         z-index: 9999 !important;
+     }
+
+     /* スマホでは高さを少し低くする */
+     .fv_wrapper {
+         height: 50vh;
+     }
+
+     .background-video-container {
+         padding-bottom: 10% !important;
+         width: 100% !important;
+         margin: 15px auto !important;
+     }
+
+     /* メインビジュアルの文字サイズをスマホ向けに最適化 */
+     .fv-text h1 {
+         font-size: 1.8rem !important;
+         /* 文字が大きすぎるのを抑制 */
+         line-height: 1.3;
+     }
+
+     .fv-text h2 {
+         font-size: 1.2rem !important;
+     }
+
+     .fv-text p {
+         font-size: 0.9rem !important;
+     }
+
+
+     /* 各セクション見出し（title-link）のサイズ調整 */
+     .title-link {
+         font-size: 1.8rem !important;
+         /* 現在のサイズからスマホ向けに縮小 */
+         display: block;
+         /* 縦並びを維持 */
+         margin-bottom: 10px;
+         /* 下の余白を調整 */
+     }
+
+     /* セクションのパディング調整 */
+     .about,
+     .new_addition,
+     .ranking,
+     .request-section {
+         padding: 5px 10px !important;
+         padding-bottom: 10px !important;
+     }
+
+     /* 各セクション内のpタグ調整 */
+     section p,
+     .request-section p {
+         font-size: 1rem !important;
+         font-weight: 400 !important;
+         line-height: 1.6;
+         text-align: center;
+         margin-bottom: 10px !important;
+         padding: 0 15px !important;
+         word-break: auto-phrase;
+
+     }
+
+     /* 余白の調整 */
+     .fv-text {
+         padding: 20px !important;
+         margin: 0 10px;
+         width: auto;
+     }
+
+     /* PC用ナビがあれば非表示 */
+     .pc-nav {
+         display: none !important;
+     }
+
+     /* 画像や動画がはみ出ないようにする保護コード */
+     img,
+     iframe {
+         max-width: 100% !important;
+         height: auto !important;
+     }
+
+     .ranking-list li {
+         display: flex;
+         /* 順位と曲情報を横並びに */
+         align-items: center;
+         /* 上下中央揃え */
+         padding: 15px 0;
+         border-bottom: 1px solid rgba(0, 0, 128, 0.2);
+         /* 線を少し薄くして上品に */
+         gap: 5px;
+         /* 順位と文字の隙間 */
+         border-bottom: 1px solid navy;
+         /* 線の色を統一 */
+     }
+
+     /* 順位の〇を固定サイズに */
+     .ranking-list .rank-number {
+         flex-shrink: 0;
+         width: 40px;
+         height: 40px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         border: 2px solid navy;
+         /* 線の色を統一 */
+         border-radius: 50%;
+         font-weight: bold;
+     }
+
+     /* 曲名とアーティスト名の箱（ここを調整） */
+     .ranking-list .song-info {
+         flex-grow: 1;
+         /* 余白を全て使う */
+         display: flex;
+         flex-direction: column;
+         /* 縦に積む */
+         align-items: flex-start;
+         /* 左寄せ */
+     }
+
+     .ranking-list .song-title {
+         font-weight: bold;
+         font-size: 20px;
+     }
+
+     .ranking-list .artist-name {
+         font-size: 14px;
+         font-weight: normal;
+         color: navy;
+         margin-top: 2px;
+     }
+
+     /* モーダル全体の表示制御 */
+     .modal {
+         display: none;
+         position: fixed;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         background: rgba(0, 0, 0, 0.7);
+         z-index: 2000;
+     }
+
+     .modal-content {
+         background: white;
+         width: 90%;
+         max-width: 600px;
+         max-height: 85vh;
+         /* 画面高さの85%に制限 */
+         margin: 5vh auto;
+         padding: 20px;
+         border-radius: 15px;
+         overflow-y: auto;
+         /* 溢れたらここだけスクロール */
+         position: relative;
+         box-sizing: border-box;
+     }
+
+     #modal-title {
+         font-size: 1.2rem;
+         font-weight: bold;
+         margin-bottom: 10px;
+     }
+
+     #modal-description {
+         font-size: 1.0rem;
+         margin-bottom: 10px;
+     }
+
+     /* スマホでは縦並びに、PCでは横並びに */
+     .modal-body {
+         display: flex;
+         flex-direction: column;
+         /* スマホ基本は縦 */
+         gap: 20px;
+     }
+
+     .description-text {
+         white-space: pre-line;
+         /* 改行を有効にする */
+         line-height: 1.8;
+         color: #333;
+     }
+
+     /* 新着曲は共通の下余白だけで16:9を保つ */
+     .new_addition .youtube-container {
+         padding-top: 0;
+     }
+
+     /* YouTubeの枠を維持 */
+     .youtube-container {
+         position: relative;
+         width: 100%;
+         padding-top: 56.25%;
+         /* 16:9比率 */
+     }
+
+     .youtube-container iframe {
+         position: absolute;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+     }
+
+ }
+
+ /* 見出し直下の説明文 */
+ :is(.about, .new_addition, .ranking, .request-section) .title-link + p {
+     font-weight: 400;
+ }
+
+ @media screen and (max-width: 768px) {
+     :is(.about, .new_addition, .ranking, .request-section) .title-link + p {
+         font-weight: 350 !important;
+     }
+ }
+
+/* NEW ADDITION 手動ギャラリー */
+#new-songs:has(.new-gallery) {
+    max-width: 1100px;
+    width: 96%;
+    box-sizing: border-box;
+    padding-inline: 0 !important;
+}
+.new-gallery { margin-top: 24px; }
+.new-gallery button {
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    color: navy;
+    background: transparent;
+}
+.new-gallery button:focus-visible { outline: 3px solid #007864; outline-offset: -4px; }
+.new-stage {
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    padding-block: 12px 26px;
+}
+.new-stage::before {
+    content: "";
+    display: block;
+    width: 58%;
+    aspect-ratio: 16 / 9;
+}
+.new-slide {
+    position: absolute;
+    top: 12px;
+    left: 21%;
+    width: 58%;
+    aspect-ratio: 16 / 9;
+    border-radius: clamp(12px, 2vw, 24px);
+    overflow: hidden;
+    background: #09164f;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(.72);
+}
+.new-slide[data-offset="0"] {
+    z-index: 2;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    box-shadow: 0 10px 22px #09164f30;
+}
+.new-slide:is([data-offset="-1"], [data-offset="1"]) {
+    z-index: 1;
+    opacity: .72;
+    pointer-events: auto;
+    box-shadow: 0 5px 14px #09164f1f;
+}
+.new-slide[data-offset="-1"] { transform: translateX(-95%) scale(.82); }
+.new-slide[data-offset="1"] { transform: translateX(95%) scale(.82); }
+.new-slide button, .new-slide img, .new-slide iframe {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    border: 0;
+    color: white;
+}
+.new-slide img { pointer-events: none; }
+.new-slide[data-offset="0"] button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: clamp(46px, 6vw, 72px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #edfff9ed url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='navy' d='M10 5L27 16L10 27Z'/%3E%3C/svg%3E") center / 49% no-repeat;
+    box-shadow: 0 3px 15px #0003;
+}
+.new-slide[data-offset="0"] button:hover::after { background-color: #69efd2; }
+.new-gallery .new-arrow {
+    position: absolute;
+    z-index: 3;
+    top: calc(50% - 7px);
+    transform: translateY(-50%);
+    width: clamp(40px, 5vw, 56px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffffffed;
+    font-size: 24px;
+    box-shadow: 0 3px 12px #09164f25;
+}
+.new-arrow:hover { background: #baf7ea; }
+.new-prev { left: 5%; }
+.new-next { right: 5%; }
+.new-caption strong { display: block; font-size: clamp(20px, 3vw, 30px); overflow-wrap: anywhere; }
+.new-caption span { display: block; font-size: 16px; font-weight: 500; }
+.new-dots { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+.new-dots button { width: 28px; height: 40px; }
+.new-dots button::after {
+    content: "";
+    display: block;
+    margin: auto;
+    width: 9px;
+    height: 9px;
+    border-radius: 9px;
+    background: #00008035;
+}
+.new-dots button[aria-current="true"]::after { width: 22px; background: #00ad90; }
+@media (prefers-reduced-motion: no-preference) {
+    .new-slide { transition: transform .42s ease, opacity .32s ease; }
+}
+@media (max-width: 700px) {
+    .new-stage::before, .new-slide { width: 72%; }
+    .new-slide { left: 14%; }
+    .new-prev { left: 1%; }
+    .new-next { right: 1%; }
+    .new-gallery { margin-top: 12px; }
+}

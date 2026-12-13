@@ -1,0 +1,12 @@
+/* ★全体共通設定★ */
+body {
+  font-family: "M PLUS 2", serif;
+  font-size: 23px;
+  line-height: 1.6;
+  letter-spacing: 0.05rem;
+  color: navy;
+background-image: url('../../images/okumono_kirakira2434.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}

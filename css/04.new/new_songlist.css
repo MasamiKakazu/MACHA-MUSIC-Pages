@@ -1,0 +1,91 @@
+/* NEW ADDITION */
+body {
+    font-family: "M PLUS 2", sans-serif;
+    background: radial-gradient(ellipse 42% 420px at 15% 320px, #68ebc75c, transparent),
+                radial-gradient(ellipse 36% 360px at 88% 180px, #84d6f244, transparent),
+                radial-gradient(ellipse 48% 580px at 88% 43%, #84d6f234, transparent),
+                radial-gradient(ellipse 60% 650px at 32% 80%, #68ebc737, transparent),
+                #f0fdf8;
+}
+
+main.container {
+    --gap: clamp(20px, 2.5vw, 30px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+    width: min(92%, 1160px);
+    margin: clamp(22px, 4vw, 56px) auto 72px;
+    background: none;
+}
+
+.music-card {
+    box-sizing: border-box;
+    width: calc((100% - 2 * var(--gap)) / 3);
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    border-radius: 24px;
+    border: 1px solid #ffffffdf;
+    background: var(--glass-surface, #ffffffad);
+    box-shadow: var(--glass-shadow, 0 8px 24px #144e6810);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    backdrop-filter: blur(16px) saturate(135%);
+    color: navy;
+    font-size: 16px;
+    letter-spacing: .025em;
+}
+
+@media (hover: hover) {
+    .music-card:hover {
+        box-shadow: 0 5px 12px #0c445017, 0 14px 32px #0c445026;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .music-card { transition: box-shadow .22s ease; }
+}
+
+.video-container {
+    aspect-ratio: 16 / 9;
+    background: #09164f;
+}
+.video-container iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+.card-content { padding: clamp(18px, 2vw, 26px); }
+.badge {
+    display: inline-block;
+    border-radius: 24px;
+    padding: 4px 14px;
+    background: #baf7ea;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+.song-title {
+    margin: 0;
+    font-size: clamp(20px, 1.8vw, 24px);
+    line-height: 1.45;
+}
+.music-card .artist-name {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 5px 0 0;
+}
+.description {
+    border-top: 1px solid #00806b36;
+    margin: 16px 0 0;
+    padding-top: 14px;
+    line-height: 1.85;
+}
+.description:empty { display: none; }
+
+@media (max-width: 1024px) {
+    .music-card { width: calc((100% - var(--gap)) / 2); }
+}
+@media (max-width: 680px) {
+    .music-card { width: 100%; max-width: 520px; }
+}

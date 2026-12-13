@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- ファビコン -->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <!-- 共通設定 -->
+    <link rel="stylesheet" href="css/01.common/com_main.css">
+
+    <!-- トップページスタイル -->
+    <link rel="stylesheet" href="css/02.top/top_style.css?20260609">
+
+    <!-- ランキング -->
+    <link rel="stylesheet" href="css/02.top/top_ranking.css">
+
+    <!-- リクエスト -->
+    <link rel="stylesheet" href="css/02.top/top_request.css">
+
+    <!-- フッター -->
+    <link rel="stylesheet" href="css/01.common/com_footer.css">
+
+    <!-- レスポンシブデザイン -->
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- ヘッダー -->
+    <link rel="stylesheet" href="css/02.top/top_hero.css">
+    <title>MACHA-MUSIC</title>
+</head>
+
+<body data-page="index">
+
+    <header class="mast">
+        <a href="index.html" class="logo">
+            <img src="images/13416979-b98f-4402-9ce3-9e0a2ab0398f.png" alt="MACHA-MUSIC">
+        </a>
+
+        <button id="menu-btn" aria-label="メニュー" aria-controls="nav-menu" aria-expanded="false" class="menu-btn" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="nav-menu" class="nav-menu">
+            <ul>
+                <li>
+                    <a href="index.html">
+                        HOME<br>
+                        <span class="Japanese-text">ホーム</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="about.html">
+                        ABOUT<br>
+                        <span class="Japanese-text">概要</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="new.html">
+                        NEW ADDITION<br>
+                        <span class="Japanese-text">新着曲</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="ranking.html">
+                        RANKING<br>
+                        <span class="Japanese-text">ランキング</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="request.html">
+                        REQUEST<br>
+                        <span class="Japanese-text">リクエスト</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <noscript>楽曲の表示にはJavaScriptを有効にしてください。</noscript>
+
+    <main>
+
+        <!-- ファーストビュー -->
+        <section class="discovery" aria-label="今月のイチオシ" aria-roledescription="カルーセル">
+            <div class="pick-window">
+                <div class="pick-track">
+                    <div class="pick-slide">
+                        <div class="pick-video">
+                            <iframe title="今月のイチオシ"
+                                allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="pick-info">
+                            <div class="pick-label">今月のイチオシ</div>
+                            <h1>曲名</h1>
+                            <div class="pick-artist">アーティスト名</div>
+                            <p class="pick-comment"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pick-controls" hidden>
+                <button class="pick-prev" type="button" aria-label="前の動画">←</button>
+                <div class="pick-pages"></div>
+                <output aria-live="polite"></output>
+                <button class="pick-next" type="button" aria-label="次の動画">→</button>
+            </div>
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="about">
+
+            <div class="container">
+
+                <a href="about.html" class="title-link">
+                    ABOUT
+                </a>
+
+                <p>
+                    MACHA-MUSICは、音楽好きによるおすすめ曲紹介サイトです。<br>
+                    邦楽を中心に、様々なアーティストや楽曲を紹介します！
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- NEW ADDITION -->
+        <section class="new_addition" id="new-songs">
+
+            <div class="container">
+
+                <a href="new.html" class="title-link">
+                    NEW ADDITION
+                </a>
+
+                <p>
+                    最新のおすすめ曲をチェックしましょう！
+                </p>
+
+                <div class="youtube-container">
+                    <iframe width="400" height="200"
+                        title="YouTube video player" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RANKING -->
+        <section class="ranking">
+
+            <div class="container">
+
+                <a href="ranking.html" class="title-link chart-heading">
+                    RANKING
+                </a>
+
+                <p class="chart-intro">
+                    今注目の楽曲をランキング形式でご紹介！<br>
+                    管理人の独断と偏見で選んだおすすめ曲ばかりです。
+                </p>
+
+                <ol class="chart-list"></ol>
+                <template id="chart-row">
+                    <li>
+                        <a class="song-link" aria-haspopup="dialog">
+                            <span class="chart-rank">01</span>
+                            <span class="chart-art" aria-hidden="true">
+                                <img
+                                    alt="" width="320" height="180" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.hidden=true">
+                            </span>
+                            <span class="chart-track">
+                                <strong>曲名</strong>
+                                <span>アーティスト名</span>
+                            </span>
+                            <span class="chart-play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                                    <path d="M7 5a1 1 0 0 1 1.5-.87l12 7a1 1 0 0 1 0 1.74l-12 7A1 1 0 0 1 7 19Z"/>
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
+                </template>
+
+            </div>
+
+
+            <!-- ランキング動画モーダル -->
+            <div id="video-modal" class="modal">
+
+                <div class="modal-content">
+
+                    <span class="close-button">
+                        &times;
+                    </span>
+
+                    <div class="modal-body">
+
+                        <div class="modal-video-side">
+
+                            <div class="youtube-container">
+
+                                <iframe id="modal-iframe" src="" frameborder="0" allowfullscreen>
+                                </iframe>
+
+                            </div>
+
+                            <h3 id="modal-title"></h3>
+
+                        </div>
+
+
+                        <div class="modal-info-side">
+
+                            <h4>
+                                おすすめポイント
+                            </h4>
+
+                            <div id="modal-description" class="description-text">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REQUEST -->
+        <section class="request-section" id="request-form">
+
+            <a href="request.html" class="title-link">
+                REQUEST
+            </a>
+
+            <p class="section-description">
+                あなたのおすすめ曲を教えてください！<br>
+                あなたが送った曲が掲載されるかも！<br>
+                以下のフォームからリクエストを送信できます。
+            </p>
+
+
+            <form id="requestForm" class="request-form" method="post">
+
+                <div class="form-group">
+
+                    <label for="songName">曲名</label>
+                    <input type="text" id="songName" name="songName" placeholder="例: 高嶺の花子さん" required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="artistName">アーティスト名</label>
+                    <input type="text" id="artistName" name="artistName" placeholder="例: back number" required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="reason">おすすめ理由</label>
+                    <textarea id="reason" name="reason" rows="4" placeholder="熱い思いをどうぞ！"></textarea>
+
+                </div>
+
+
+                <button type="submit" disabled id="requestButton" class="submit-button">
+                    リクエストを送信する
+                </button>
+
+                <p id="thanks-message" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            &copy; 2025 MACHA-MUSIC. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js" defer></script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- ファビコン -->
+  <link rel="icon" href="images/favicon.png" type="image/png">
+
+  <title>RANKING | MACHA-MUSIC</title>
+
+  <!-- 共通設定 -->
+  <link rel="stylesheet" href="css/01.common/com_main.css">
+
+  <link rel="stylesheet" href="css/02.top/top_hero.css">
+
+  <!-- ランキング -->
+  <link rel="stylesheet" href="css/05.ranking/ranking.css?v=20261213">
+
+  <!-- フッター -->
+  <link rel="stylesheet" href="css/01.common/com_footer.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body data-page="ranking">
+
+  <header class="mast">
+      <a href="index.html" class="logo">
+          <img src="images/13416979-b98f-4402-9ce3-9e0a2ab0398f.png" alt="MACHA-MUSIC">
+      </a>
+
+      <button id="menu-btn" aria-label="メニュー" aria-controls="nav-menu" aria-expanded="false" class="menu-btn" type="button">
+          <span></span>
+          <span></span>
+          <span></span>
+      </button>
+
+      <nav id="nav-menu" class="nav-menu">
+          <ul>
+              <li>
+                  <a href="index.html">
+                      HOME<br>
+                      <span class="Japanese-text">ホーム</span>
+                  </a>
+              </li>
+
+              <li>
+                  <a href="about.html">
+                      ABOUT<br>
+                      <span class="Japanese-text">概要</span>
+                  </a>
+              </li>
+
+              <li>
+                  <a href="new.html">
+                      NEW ADDITION<br>
+                      <span class="Japanese-text">新着曲</span>
+                  </a>
+              </li>
+
+              <li>
+                  <a href="ranking.html" aria-current="page">
+                      RANKING<br>
+                      <span class="Japanese-text">ランキング</span>
+                  </a>
+              </li>
+
+              <li>
+                  <a href="request.html">
+                      REQUEST<br>
+                      <span class="Japanese-text">リクエスト</span>
+                  </a>
+              </li>
+          </ul>
+      </nav>
+  </header>
+    <noscript>楽曲の表示にはJavaScriptを有効にしてください。</noscript>
+
+  <section class="ranking-section">
+    <h2 class="section-title">RANKING</h2>
+    <p class="section-description">今注目の楽曲をランキング形式でご紹介！<br>
+      管理人の独断と偏見で選んだおすすめ曲にあなたの好きな曲はあるのか！！！</p>
+
+    <div class="ranking-container"></div>
+    <template id="ranking-row">
+      <div class="ranking-item">
+        <a class="song-link" aria-haspopup="dialog">
+          <div class="rank-circle"></div>
+          <div class="song-content">
+            <h3 class="song-name"></h3>
+            <p class="artist-name"></p>
+          </div>
+        </a>
+      </div>
+    </template>
+  </section>
+
+  <div id="video-modal" class="modal">
+    <div class="modal-content">
+      <button type="button" class="close-button" aria-label="閉じる">&times;</button>
+      <div class="modal-body">
+        <div class="modal-video-side">
+          <div class="youtube-container">
+            <iframe id="modal-iframe" title="ランキング楽曲の動画" src="" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <h3 id="modal-title"></h3>
+        </div>
+        <div class="modal-info-side">
+          <h4>おすすめポイント</h4>
+          <div id="modal-description" class="description-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 MACHA-MUSIC All Rights Reserved.</p>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+
+
+</body>
+
+</html>
