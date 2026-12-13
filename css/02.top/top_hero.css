@@ -339,15 +339,7 @@ main {
 }
 .tune-banner:hover .tune-cta { background: white; }
 .tune-banner:focus-visible { outline: 3px solid #007864; outline-offset: 4px; }
-.tune-banner i { color: #69efd2; font-size: 23px; font-style: normal; }
-@media (prefers-reduced-motion: no-preference) {
-    .tune-banner i { animation: tune-spark 4s ease-in-out infinite; }
-    .tune-banner i:last-of-type { animation: tune-note 6s ease-in-out -2s infinite; }
-    @keyframes tune-spark { 50% { opacity: .45; transform: scale(.72); } }
-    @keyframes tune-note { 50% { transform: translateY(-5px) rotate(9deg); } }
-}
 @media (max-width: 860px) {
-    .tune-banner i { display: none; }
     .tune-banner img { width: 120px; }
 }
 @media (max-width: 700px) {
