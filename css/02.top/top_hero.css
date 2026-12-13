@@ -144,7 +144,7 @@ body {
     .pick-controls { gap: 6px; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
     .mast button {
         display: block;
         width: 46px;
@@ -271,7 +271,7 @@ main {
     color: navy;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
     .mast .nav-menu {
         left: 0;
         background: #f6fffcf5;
@@ -307,4 +307,57 @@ main {
 .pick-controls output { color: white; font-size: 14px; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) {
     .pick-track { transition: transform 1s ease-in-out; }
+}
+
+/* MACHA-TUNE */
+.tune-banner {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(92%, 1000px);
+    margin: 36px auto 44px;
+    padding: 12px clamp(16px, 3vw, 38px);
+    gap: 16px;
+    background: linear-gradient(112deg, #090952, #0b2447 75%, #073957);
+    border-radius: 20px;
+    text-decoration: none;
+    color: white;
+    box-shadow: 0 8px 24px #00105014;
+}
+.tune-banner img { width: 150px; height: auto; border-radius: 12px; }
+.tune-copy { display: grid; font-size: clamp(16px, 2vw, 22px); line-height: 1.5; }
+.tune-copy small { color: #d6fff4; font-size: 14px; font-weight: 500; }
+.tune-cta {
+    background: #69efd2;
+    color: navy;
+    padding: 12px 22px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.tune-banner:hover .tune-cta { background: white; }
+.tune-banner:focus-visible { outline: 3px solid #007864; outline-offset: 4px; }
+.tune-banner i { color: #69efd2; font-size: 23px; font-style: normal; }
+@media (prefers-reduced-motion: no-preference) {
+    .tune-banner i { animation: tune-spark 4s ease-in-out infinite; }
+    .tune-banner i:last-of-type { animation: tune-note 6s ease-in-out -2s infinite; }
+    @keyframes tune-spark { 50% { opacity: .45; transform: scale(.72); } }
+    @keyframes tune-note { 50% { transform: translateY(-5px) rotate(9deg); } }
+}
+@media (max-width: 860px) {
+    .tune-banner i { display: none; }
+    .tune-banner img { width: 120px; }
+}
+@media (max-width: 700px) {
+    .tune-banner { padding: 12px; gap: 12px; border-radius: 16px; margin-block: 28px; }
+    .tune-banner img { width: min(30vw, 128px); }
+    .tune-copy { display: none; }
+    .tune-cta { font-size: clamp(13px, 3.6vw, 16px); padding: 10px 14px; }
+}
+@media (max-width: 360px) {
+    .tune-banner { padding: 10px; gap: 6px; }
+    .tune-banner img { width: 26vw; }
+    .tune-cta { padding-inline: 9px; letter-spacing: 0; }
 }
